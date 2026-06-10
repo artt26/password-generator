@@ -10,10 +10,18 @@
 
     <form id="form">
     <h1>Password Generator</h1>
-
-    <label for="length">Password length:</label>
-    <input type="number" id="length" value="4"><br><br>
-
+    <div class="userInput">
+        <div>
+            <label for="keyword">Type your keyword:</label>
+            <input type="text" id="keyword" placeholder="(your name)">
+        </div>
+        
+        <div>
+            <label for="length">Random characters:</label>
+            <input type="number" id="length" value="1">
+        </div>
+    </div><br>
+    
     <div class="checkboxes">
         <div>
             <input type="checkbox" id="includeLowercase">

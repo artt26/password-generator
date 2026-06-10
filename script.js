@@ -5,9 +5,10 @@ function generatePassword(){
     const includeNumbers = document.getElementById("includeNumbers").checked;
     const includeSymbols = document.getElementById("includeSymbols").checked;
     const result = document.getElementById("result");
+    const keyword = document.getElementById("keyword").value;
 
     let allowed = "";
-    let password = "";
+    let password = "" + keyword;
 
     const lowerChars = "abcdefghijklmnopqrstuvwxyz";
     const upperChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -25,9 +26,9 @@ function generatePassword(){
         return;
     }
 
-    if(length < 4){
+    if(length <= 0){
         result.classList.remove("password");
-        result.textContent = "The password must be at least 4 characters";
+        result.textContent = "You must choose at least 1 random character";
         return;
     }
     
@@ -35,6 +36,7 @@ function generatePassword(){
         const randomIndex = Math.floor(Math.random() * allowed.length);
         password += allowed[randomIndex];
     }
+    
     result.classList.add("password");
     result.textContent = `Your password is: ${password}`;
 
